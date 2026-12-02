@@ -219,7 +219,7 @@ Servidor: web3 (hostname=bd2139a37aab)
 
 2. **Abrir o painel de estatísticas no navegador:** acesse `http://localhost:8404/stats` (usuário `admin`, senha `sdtr-lab-2026`). Os três servidores `web1`, `web2` e `web3` aparecem em verde (`UP`), com status `L7OK` e contadores de requisições equilibrados.
 
-![Painel stats do HAProxy com web1, web2 e web3 saudáveis](imagens/01-painel-stats-saudavel.png)
+![Painel stats do HAProxy com web1, web2 e web3 saudáveis](imagens/01-painel-stats-saudavel.jpg)
 
 3. **Participação da turma:** colegas na mesma rede acessam `http://<IP-DO-NOTEBOOK>:8080` pelo navegador ou celular (dando F5) e veem suas requisições sendo atendidas por servidores diferentes, enquanto o contador de sessões sobe ao vivo no painel `/stats`.
 
@@ -267,7 +267,7 @@ web_backends,BACKEND,UP,
 
 Observe no terminal do `testar-carga.sh`: **nenhuma requisição devolve erro** (graças ao `option redispatch`) e todo o tráfego passa a alternar apenas entre `web2` e `web3`.
 
-![Painel stats mostrando web1 marcado como DOWN (L4TOUT) após parar o contêiner](imagens/02-falha-web1-l4tout.png)
+![Painel stats mostrando web1 marcado como DOWN (L4TOUT) após parar o contêiner](imagens/02-falha-web1-l4tout.jpg)
 
 3. Religue `web1` e aguarde ~4 segundos:
 
@@ -305,7 +305,7 @@ web_backends,BACKEND,UP,
 
 O código `L7STS` indica que o HAProxy conectou por TCP, recebeu resposta HTTP, mas o **status code** (`503`) falhou na regra `http-check expect status 200`. O tráfego segue apenas para `web1` e `web3`.
 
-![Painel stats mostrando web2 marcado como DOWN (L7STS/503) por falha no health check HTTP](imagens/03-falha-web2-l7sts.png)
+![Painel stats mostrando web2 marcado como DOWN (L7STS/503) por falha no health check HTTP](imagens/03-falha-web2-l7sts.jpg)
 
 3. Restaure o endpoint de saúde:
 
